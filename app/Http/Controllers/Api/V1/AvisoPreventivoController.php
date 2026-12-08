@@ -28,8 +28,6 @@ class AvisoPreventivoController extends Controller
 
         }
 
-        info($modelo);
-
         if(app()->isProduction()){
 
             return response()->json([
