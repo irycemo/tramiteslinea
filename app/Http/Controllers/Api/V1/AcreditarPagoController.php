@@ -13,12 +13,15 @@ class AcreditarPagoController extends Controller
     public function __invoke(AcreditarPagoRequest $request)
     {
 
-        Log::info('Request received', [
-            'ipAddresses' => $request->getClientIpAddresses(),
-            'parameters' =>  $request->all()
-        ]);
-
         $validated = $request->validated();
+
+        Log::info(
+            'Request received',
+            [
+                'ipAddresses' => $request->getClientIpAddresses(),
+                'parameters' =>  $validated
+            ]
+        );
 
         $linea_de_captura = app()->isProduction() ? $validated['c_referencia'] : $validated['referencia'];
 
