@@ -103,8 +103,9 @@ class MisTramites extends Component
         } catch (GeneralException $ex) {
 
             Log::warning(
-                "Error validar pago de servicio catastra.",
+                "Error validar pago de servicio catastral.",
                 [
+                    'message' => $ex->getMessage(),
                     'usuario' => auth()->user()->name,
                     'entidad' => auth()->user()->entidad->nombre(),
                     'linea de captura' => $tramite['linea_de_captura']
@@ -116,7 +117,7 @@ class MisTramites extends Component
         } catch (\Throwable $th) {
 
             Log::error(
-                "Error validar pago de servicio catastra.",
+                "Error validar pago de servicio catastral.",
                 [
                     'usuario' => auth()->user()->name,
                     'entidad' => auth()->user()->entidad->nombre(),
