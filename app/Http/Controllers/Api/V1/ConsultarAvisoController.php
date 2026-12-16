@@ -21,7 +21,9 @@ class ConsultarAvisoController extends Controller
                                 'predio.colindancias',
                                 'entidad.notarioTitular',
                                 'entidad.notarioAdscrito',
-                                'archivo'
+                                'archivo',
+                                'antecedentes',
+                                'caratula'
                         )
                         ->where('estado', 'operado')
                         ->whereHas('predio', function($q) use($validated){
@@ -52,7 +54,8 @@ class ConsultarAvisoController extends Controller
                                 'predio.colindancias',
                                 'entidad.notarioTitular',
                                 'entidad.notarioAdscrito',
-                                'archivo'
+                                'archivo',
+                                'antecedentes'
                         )
                         ->where('estado', 'operado')
                         ->where('año', $validated['año'])
