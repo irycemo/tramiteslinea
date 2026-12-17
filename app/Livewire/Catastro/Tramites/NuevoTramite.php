@@ -23,6 +23,36 @@ class NuevoTramite extends Component
 
     public $localidad;
     public $oficina = 101;
+    public $oficinas = [
+        '301',
+        '101',
+        '1801',
+        '1802',
+        '1803',
+        '1804',
+        '1805',
+        '1806',
+        '2001',
+        '1201',
+        '501',
+        '1301',
+        '1401',
+        '1601',
+        '201',
+        '1701',
+        '2101',
+        '401',
+        '2301',
+        '1101',
+        '701',
+        '801',
+        '601',
+        '1901',
+        '1001',
+        '2201',
+        '1501',
+        '901',
+    ];
     public $tipo;
     public $registro;
 
@@ -261,6 +291,8 @@ class NuevoTramite extends Component
             $this->nombre_solicitante =  auth()->user()->name;
 
         }
+
+        asort($this->oficinas, SORT_NUMERIC);
 
         $this->link_pago_linea = config('services.sap.link_pago_linea');
 

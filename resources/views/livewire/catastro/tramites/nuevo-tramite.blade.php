@@ -46,33 +46,12 @@
 
                         <select class="bg-white rounded text-sm w-fit" wire:model.live="oficina" @if(count($predios) > 0) disabled @endif>
 
-                            <option value="101">101</option>
-                            <option value="1801">1801</option>
-                            <option value="1802">1802</option>
-                            <option value="1803">1803</option>
-                            <option value="1804">1804</option>
-                            <option value="1805">1805</option>
-                            <option value="1806">1806</option>
-                            <option value="2001">2001</option>
-                            <option value="1201">1201</option>
-                            <option value="501">501</option>
-                            <option value="1301">1301</option>
-                            <option value="1401">1401</option>
-                            <option value="1601">1601</option>
-                            <option value="201">201</option>
-                            <option value="1701">1701</option>
-                            <option value="2101">2101</option>
-                            <option value="401">401</option>
-                            <option value="2301">2301</option>
-                            <option value="1101">1101</option>
-                            <option value="701">701</option>
-                            <option value="801">801</option>
-                            <option value="601">601</option>
-                            <option value="1901">1901</option>
-                            <option value="1001">1001</option>
-                            <option value="2201">2201</option>
-                            <option value="1501">1501</option>
-                            <option value="901">901</option>
+                            @foreach ($oficinas as $oficina_item)
+
+                                <option value="{{ $oficina_item }}">{{ $oficina_item }}</option>
+
+                            @endforeach
+
                         </select>
 
                     </div>
